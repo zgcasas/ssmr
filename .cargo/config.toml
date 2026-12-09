@@ -1,0 +1,12 @@
+# Produce self-contained binaries with no runtime library dependencies.
+
+# Windows: statically link the MSVC C runtime (no vcruntime DLL needed).
+[target.'cfg(all(windows, target_env = "msvc"))']
+rustflags = ["-C", "target-feature=+crt-static"]
+
+# Linux musl targets are static by default; make it explicit.
+[target.x86_64-unknown-linux-musl]
+rustflags = ["-C", "target-feature=+crt-static"]
+
+[target.aarch64-unknown-linux-musl]
+rustflags = ["-C", "target-feature=+crt-static"]

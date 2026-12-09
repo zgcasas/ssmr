@@ -1,0 +1,26 @@
+[package]
+name = "ssmr"
+version = "1.0.0"
+edition = "2024"
+description = "Interactive AWS SSM picker: choose a profile and instance with the arrow keys, then start-session, ssh or scp"
+license = "MIT"
+repository = "https://github.com/zgcasas/ssmr"
+readme = "README.md"
+keywords = ["aws", "ssm", "ssh", "scp", "cli"]
+categories = ["command-line-utilities"]
+
+[dependencies]
+anyhow = "1.0.105"
+clap = { version = "4.6.10", features = ["derive"] }
+console = "0.16.8"
+ctrlc = "3.5.4"
+dialoguer = { version = "0.12.1", features = ["fuzzy-select"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+opt-level = "z"
+panic = "abort"
